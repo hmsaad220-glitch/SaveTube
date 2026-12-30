@@ -1,0 +1,16 @@
+name: Build SaveTube
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: unzip -o SaveTube-v1.0.zip
+      - run: gradle assembleRelease
+      - run: cp app/build/outputs/apk/release/app-release.apk SaveTube-v1.0.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: SaveTube-v1.0, path: SaveTube-v1.0.apk }
